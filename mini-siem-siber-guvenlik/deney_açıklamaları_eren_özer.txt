@@ -1,0 +1,13 @@
+Deney 1 — Ortam Hazırlığı ve Temel Kullanım
+SIEM aracını (mini_siem.py) çalışma ortamında hazır hale getirip temel komut satırı parametrelerini (--pcap, --interface) ve çalışma dizini ayarlarını test ettim. Programın paket sayımı, alarm kaydı (siem_alerts.log) ve özet rapor çıktısı üretme yapısını inceledim.
+
+Deney 2 — PCAP Dosyası Üzerinden Trafik Analizi
+Kayıtlı trafik.pcapng dosyasını --pcap parametresiyle çalıştırarak trafiği baştan sona analiz ettim. İşlenen paket sayısını, bilinen ARP IP'lerini ve üretilen ilk alarmları gözlemleyip kayıtlı dosya üzerinden tekrarlanabilir analiz mantığını doğruladım.
+
+Deney 3 — Canlı Ağ Trafiği AnaliziAğ arayüzü üzerinden (--interface) canlı trafik yakalama başlatıp tarayıcıda birkaç sayfa gezindim, ardından akışı durdurup özet raporu aldım. Canlı modun akışı anlık takip ettiğini, kayıtlı PCAP modunun ise önceden alınan trafiği baştan sona tekrarlanabilir şekilde incelediğini gözlemledim.  
+
+Deney 4 — Alarmların Wireshark ile Doğrulanmasıtrafik.pcapng dosyasını Wireshark'ta açıp http.request ve farklı protokol/kural filtreleriyle trafiği inceledim. Logdaki açık HTTP/SSDP isteklerini paket numarası, zaman ve başlık detaylarıyla doğruladım; diğer filtrelerde neden alarm çıkmadığını ise eşiklerin aşılmaması veya ilgili paketlerin kayıtta bulunmamasıyla ilişkilendirdim.   
+
+Deney 5 — Sliding Time Window ve Eşik Değerlerimini_siem_deney5.py kopyası üzerinden çalışma dizinini Masaüstü olarak ayarlayıp THRESHOLDS değerlerini sırasıyla 3 ve 100 yaparak aynı PCAP dosyasını analiz ettim ve logları yedekledim. Eşiklerin değişmesinin False Positive ve False Negative dengesini nasıl etkilediğini, kesin oran için saldırı etiketlerine ihtiyaç duyulduğunu ve bazı kuralların eşiklerden bağımsız çalıştığını not aldım.   
+
+Deney 6 — SOC Analisti Vaka RaporuDoğruladığım bulgulardan birini seçip olay zamanı, kaynak/hedef IP, protokol, paket numarası, delil, alternatif normal açıklama, risk seviyesi ve müdahale adımlarıyla vaka kaydı oluşturdum. Tek bir alarmın veya normal trafiğin tek başına kesin saldırı kanıtı sayılmayacağını değerlendirdim.   
